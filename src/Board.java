@@ -10,17 +10,17 @@ public class Board {
         }
         for (int i = 0; i < board[0].length; i++) {
 
-            board[1][i] = new Piece(Color.WHITE, TypeOfPiece.PAWN);
-            board[6][i] = new Piece(Color.BLACK, TypeOfPiece.PAWN);
+            board[6][i] = new Piece(Color.WHITE, TypeOfPiece.PAWN);
+            board[1][i] = new Piece(Color.BLACK, TypeOfPiece.PAWN);
 
-            board[0][0] = new Piece(Color.WHITE, TypeOfPiece.TOWER);
-            board[0][1] = new Piece(Color.WHITE, TypeOfPiece.KNIGHT);
-            board[0][2] = new Piece(Color.WHITE, TypeOfPiece.BISHOP);
-            board[0][3] = new Piece(Color.WHITE, TypeOfPiece.QUEEN);
-            board[0][4] = new Piece(Color.WHITE, TypeOfPiece.KING);
-            board[0][5] = new Piece(Color.WHITE, TypeOfPiece.BISHOP);
-            board[0][6] = new Piece(Color.WHITE, TypeOfPiece.KNIGHT);
-            board[0][7] = new Piece(Color.WHITE, TypeOfPiece.TOWER);
+            board[7][0] = new Piece(Color.WHITE, TypeOfPiece.TOWER);
+            board[7][1] = new Piece(Color.WHITE, TypeOfPiece.KNIGHT);
+            board[7][2] = new Piece(Color.WHITE, TypeOfPiece.BISHOP);
+            board[7][3] = new Piece(Color.WHITE, TypeOfPiece.QUEEN);
+            board[7][4] = new Piece(Color.WHITE, TypeOfPiece.KING);
+            board[7][5] = new Piece(Color.WHITE, TypeOfPiece.BISHOP);
+            board[7][6] = new Piece(Color.WHITE, TypeOfPiece.KNIGHT);
+            board[7][7] = new Piece(Color.WHITE, TypeOfPiece.TOWER);
 
             board[0][0] = new Piece(Color.BLACK, TypeOfPiece.TOWER);
             board[0][1] = new Piece(Color.BLACK, TypeOfPiece.KNIGHT);
@@ -44,26 +44,29 @@ public class Board {
                 } else {
                     s += board[row][col].getIcon();
                 }
-                s += "\n";
             }
+            s += "\n";
         }
-        s += " ";
+        s += "  ";
         for (char c = 'A'; c <= 'H'; c++) {
             s += c + " ";
         }
-        return s;
+        return s + "\n";
     }
 
     public boolean movePiece(Movement movement) {
-        if (!board[movement.originRow][movement.originCol].toString().equals(movement.piece.toString())
+        int originCol = movement.originCol - 64;
+        int endCol = movement.endCol - 64;
+
+        if (!board[movement.originRow - 1][originCol].toString().equals(movement.piece.toString())
             || movement.originRow < 1 || movement.originRow > 8 ||
-            movement.originCol < 1 || movement.originCol > 8 ||
+            originCol < 1 || originCol > 8 ||
             movement.endRow < 1 || movement.endRow > 8 ||
-            movement.endCol < 1 || movement.endCol > 8) {
+            endCol < 1 || endCol > 8) {
             return false;
         }
-        board[movement.endRow - 1][movement.endCol - 1] = movement.piece;
-        board[movement.originRow - 1][movement.originCol - 1] = null;
+        board[movement.endRow - 1][endCol - 1] = movement.piece;
+        board[movement.originRow - 1][originCol - 1] = null;
         return true;
     }
 }

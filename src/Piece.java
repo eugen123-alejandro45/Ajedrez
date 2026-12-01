@@ -16,26 +16,26 @@ public class Piece {
         // ♙♖♘♗♕♔   ♟︎♜♞♝♛♚
         switch (type) {
             case KING -> {
-                return color == Color.WHITE ? "♔" : "♚";
+                return color == Color.WHITE ? "♔ " : "♚ ";
             }
             case QUEEN -> {
-                return color == Color.WHITE ? "♕" : "♛";
+                return color == Color.WHITE ? "♕ " : "♛ " ;
             }
             case TOWER -> {
-                return color == Color.WHITE ? "♖" : "♜";
+                return color == Color.WHITE ? "♖ " : "♜ ";
             }
             case BISHOP -> {
-                return color == Color.WHITE ? "♗" : "♝";
+                return color == Color.WHITE ? "♗ " : "♝ ";
             }
             case KNIGHT -> {
-                return color == Color.WHITE ? "♘" : "♞";
+                return color == Color.WHITE ? "♘ " : "♞ ";
             }
             case PAWN -> {
-                return color == Color.WHITE ? "♙" : "♟";
+                return color == Color.WHITE ? "♙ " : "♟ ";
             }
 
         }
-        return "";
+        return " ";
     }
 
 }
